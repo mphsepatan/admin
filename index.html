@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Musholla An-Nur — Dashboard Donasi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --ink:       #0d1b2a;
+      --gold:      #c8922a;
+      --gold-light:#f0c97a;
+      --gold-pale: #fdf6e3;
+      --teal:      #1b6b6b;
+      --teal-light:#e6f4f4;
+      --cream:     #faf8f4;
+      --muted:     #6b7a8d;
+      --border:    rgba(200,146,42,.25);
+      --shadow-gold: 0 8px 32px rgba(200,146,42,.18);
+    }
+
+    *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+
+    html { scroll-behavior:smooth; }
+
+    body {
+      font-family:'DM Sans', sans-serif;
+      background:var(--cream);
+      color:var(--ink);
+      min-height:100vh;
+      overflow-x:hidden;
+    }
+
+    /* ── GEOMETRIC BG PATTERN ── */
+    body::before {
+      content:'';
+      position:fixed; inset:0; z-index:0;
+      background-image:
+        radial-gradient(circle at 15% 20%, rgba(200,146,42,.06) 0%, transparent 50%),
+        radial-gradient(circle at 85% 80%, rgba(27,107,107,.06) 0%, transparent 50%),
+        url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c8922a' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      pointer-events:none;
+    }
+
+    /* ── ORNAMENT LINES ── */
+    .ornament {
+      display:flex; align-items:center; gap:1rem;
+      margin:0 auto; width:fit-content;
+    }
+    .ornament-line {
+      width:80px; height:1px;
+      background:linear-gradient(90deg, transparent, var(--gold));
+    }
+    .ornament-line.r { background:linear-gradient(90deg, var(--gold), transparent); }
+    .ornament-diamond {
+      width:8px; height:8px;
+      background:var(--gold);
+      transform:rotate(45deg);
+      flex-shrink:0;
+    }
+
+    /* ── NAVBAR ── */
+    nav {
+      position:relative; z-index:10;
+      padding:1.25rem 2rem;
+      display:flex; justify-content:space-between; align-items:center;
+      border-bottom:1px solid var(--border);
+      background:rgba(250,248,244,.92);
+      backdrop-filter:blur(12px);
+      -webkit-backdrop-filter:blur(12px);
+    }
+    .nav-brand {
+      display:flex; align-items:center; gap:.75rem;
+      text-decoration:none;
+    }
+    .nav-icon {
+      width:38px; height:38px; border-radius:10px;
+      background:linear-gradient(135deg, var(--teal), #2a9d9d);
+      display:flex; align-items:center; justify-content:center;
+      color:#fff; font-size:1.1rem;
+      box-shadow:0 4px 12px rgba(27,107,107,.3);
+    }
+    .nav-name { font-family:'Amiri', serif; font-size:1.15rem; font-weight:700; color:var(--ink); }
+    .nav-sub  { font-size:.72rem; color:var(--muted); letter-spacing:.3px; }
+    .nav-open-btn {
+      display:flex; align-items:center; gap:.5rem;
+      padding:.55rem 1.2rem; border-radius:8px;
+      background:var(--gold); color:#fff;
+      font-family:'DM Sans', sans-serif; font-weight:600; font-size:.88rem;
+      border:none; cursor:pointer; text-decoration:none;
+      transition:all .25s ease;
+      box-shadow:0 4px 14px rgba(200,146,42,.35);
+    }
+    .nav-open-btn:hover { background:#b07d22; transform:translateY(-1px); box-shadow:0 6px 20px rgba(200,146,42,.45); }
+
+    /* ── HERO ── */
+    .hero {
+      position:relative; z-index:1;
+      padding:5rem 2rem 4rem;
+      text-align:center;
+      max-width:860px; margin:0 auto;
+    }
+    .hero-eyebrow {
+      display:inline-flex; align-items:center; gap:.5rem;
+      padding:.35rem .9rem; border-radius:50px;
+      background:var(--teal-light); color:var(--teal);
+      font-size:.8rem; font-weight:600; letter-spacing:.4px;
+      text-transform:uppercase; margin-bottom:1.75rem;
+      border:1px solid rgba(27,107,107,.2);
+    }
+    .hero-arabic {
+      font-family:'Amiri', serif;
+      font-size:clamp(1.8rem, 5vw, 3rem);
+      color:var(--gold);
+      line-height:1.4;
+      margin-bottom:.5rem;
+      text-shadow:0 2px 8px rgba(200,146,42,.15);
+    }
+    .hero-title {
+      font-family:'Amiri', serif;
+      font-size:clamp(2rem, 6vw, 3.5rem);
+      font-weight:700;
+      color:var(--ink);
+      line-height:1.2;
+      margin-bottom:1rem;
+    }
+    .hero-title span { color:var(--gold); }
+    .hero-desc {
+      font-size:1.05rem; color:var(--muted);
+      max-width:560px; margin:0 auto 2.5rem;
+      line-height:1.75;
+    }
+    .hero-cta {
+      display:inline-flex; align-items:center; gap:.65rem;
+      padding:.85rem 2.2rem; border-radius:12px;
+      background:linear-gradient(135deg, var(--teal), #1f8080);
+      color:#fff; font-weight:600; font-size:1rem;
+      text-decoration:none; border:none; cursor:pointer;
+      transition:all .3s ease;
+      box-shadow:0 6px 24px rgba(27,107,107,.3);
+    }
+    .hero-cta:hover { transform:translateY(-3px); box-shadow:0 12px 32px rgba(27,107,107,.4); }
+    .hero-cta-secondary {
+      display:inline-flex; align-items:center; gap:.55rem;
+      padding:.85rem 2rem; border-radius:12px;
+      border:1.5px solid var(--border);
+      color:var(--ink); font-weight:500; font-size:1rem;
+      text-decoration:none; cursor:pointer;
+      transition:all .3s ease; background:transparent;
+      margin-left:1rem;
+    }
+    .hero-cta-secondary:hover { border-color:var(--gold); color:var(--gold); background:var(--gold-pale); }
+
+    /* ── DIVIDER ── */
+    .section-divider {
+      position:relative; z-index:1;
+      padding:2rem 2rem 0;
+      display:flex; align-items:center; gap:1.5rem;
+      max-width:1100px; margin:0 auto;
+    }
+    .section-divider hr { flex:1; border:none; border-top:1px solid var(--border); }
+    .section-divider-label {
+      font-size:.78rem; font-weight:600; color:var(--muted);
+      text-transform:uppercase; letter-spacing:.8px; white-space:nowrap;
+    }
+
+    /* ── STATS STRIP ── */
+    .stats-strip {
+      position:relative; z-index:1;
+      display:flex; flex-wrap:wrap; justify-content:center; gap:0;
+      max-width:700px; margin:2.5rem auto;
+      border:1px solid var(--border); border-radius:16px;
+      overflow:hidden; background:#fff;
+      box-shadow:0 4px 20px rgba(0,0,0,.04);
+    }
+    .stat-item {
+      flex:1; min-width:160px;
+      padding:1.5rem 1.75rem;
+      border-right:1px solid var(--border);
+      text-align:center;
+    }
+    .stat-item:last-child { border-right:none; }
+    .stat-num  { font-family:'Amiri', serif; font-size:2rem; font-weight:700; color:var(--gold); }
+    .stat-lbl  { font-size:.78rem; color:var(--muted); margin-top:.2rem; letter-spacing:.3px; }
+
+    /* ── EMBED SECTION ── */
+    .embed-section {
+      position:relative; z-index:1;
+      padding:2rem 1.5rem 4rem;
+      max-width:1200px; margin:0 auto;
+    }
+    .embed-header {
+      text-align:center; margin-bottom:2rem;
+    }
+    .embed-title {
+      font-family:'Amiri', serif;
+      font-size:1.75rem; font-weight:700; color:var(--ink);
+      margin-bottom:.4rem;
+    }
+    .embed-sub { font-size:.9rem; color:var(--muted); }
+
+    .embed-frame-wrap {
+      border-radius:20px; overflow:hidden;
+      box-shadow:
+        0 0 0 1px var(--border),
+        0 24px 64px rgba(0,0,0,.1),
+        0 4px 16px rgba(200,146,42,.08);
+      position:relative;
+      background:#fff;
+    }
+
+    /* Browser chrome */
+    .browser-bar {
+      background:#f1ede6;
+      padding:.65rem 1rem;
+      display:flex; align-items:center; gap:.75rem;
+      border-bottom:1px solid var(--border);
+    }
+    .browser-dots { display:flex; gap:.4rem; }
+    .browser-dot {
+      width:11px; height:11px; border-radius:50%;
+    }
+    .browser-dot:nth-child(1) { background:#ff5f57; }
+    .browser-dot:nth-child(2) { background:#febc2e; }
+    .browser-dot:nth-child(3) { background:#28c840; }
+    .browser-url {
+      flex:1; background:rgba(255,255,255,.7);
+      border:1px solid var(--border); border-radius:6px;
+      padding:.28rem .85rem; font-size:.8rem; color:var(--muted);
+      display:flex; align-items:center; gap:.5rem;
+      font-family:'DM Sans', sans-serif;
+    }
+    .browser-url i { color:var(--teal); font-size:.75rem; }
+
+    iframe#dashboardEmbed {
+      width:100%; height:780px;
+      border:none; display:block;
+    }
+
+    /* Loading overlay */
+    .embed-loading {
+      position:absolute; inset:0;
+      background:var(--cream);
+      display:flex; flex-direction:column;
+      align-items:center; justify-content:center;
+      gap:1rem; z-index:5;
+      transition:opacity .5s ease;
+    }
+    .embed-loading.hidden { opacity:0; pointer-events:none; }
+    .embed-spinner {
+      width:44px; height:44px;
+      border:3px solid var(--border);
+      border-top-color:var(--gold);
+      border-radius:50%;
+      animation:spin 1s linear infinite;
+    }
+    @keyframes spin { to { transform:rotate(360deg); } }
+    .embed-loading p { color:var(--muted); font-size:.88rem; }
+
+    /* ── FEATURES ── */
+    .features {
+      position:relative; z-index:1;
+      padding:1rem 1.5rem 5rem;
+      max-width:1100px; margin:0 auto;
+    }
+    .features-grid {
+      display:grid;
+      grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));
+      gap:1.25rem;
+      margin-top:2.5rem;
+    }
+    .feature-card {
+      background:#fff;
+      border:1px solid var(--border);
+      border-radius:16px;
+      padding:1.75rem 1.5rem;
+      transition:all .3s ease;
+    }
+    .feature-card:hover {
+      transform:translateY(-4px);
+      box-shadow:var(--shadow-gold);
+      border-color:rgba(200,146,42,.4);
+    }
+    .feature-icon {
+      width:46px; height:46px; border-radius:12px;
+      display:flex; align-items:center; justify-content:center;
+      font-size:1.2rem; margin-bottom:1rem;
+    }
+    .feature-icon.teal  { background:var(--teal-light); color:var(--teal); }
+    .feature-icon.gold  { background:var(--gold-pale);  color:var(--gold); }
+    .feature-icon.ink   { background:#e8edf3;           color:var(--ink); }
+    .feature-title { font-weight:600; font-size:.98rem; margin-bottom:.4rem; }
+    .feature-desc  { font-size:.85rem; color:var(--muted); line-height:1.65; }
+
+    /* ── HOW TO ── */
+    .howto {
+      position:relative; z-index:1;
+      background:linear-gradient(135deg, var(--teal) 0%, #1f8080 100%);
+      color:#fff; padding:4rem 2rem;
+      text-align:center;
+    }
+    .howto-title {
+      font-family:'Amiri', serif;
+      font-size:2rem; font-weight:700; margin-bottom:.5rem;
+    }
+    .howto-sub { opacity:.85; font-size:.92rem; margin-bottom:3rem; }
+    .steps {
+      display:flex; flex-wrap:wrap; justify-content:center;
+      gap:1rem; max-width:900px; margin:0 auto;
+    }
+    .step {
+      background:rgba(255,255,255,.1);
+      border:1px solid rgba(255,255,255,.2);
+      border-radius:14px; padding:1.5rem 1.25rem;
+      flex:1; min-width:200px; max-width:220px;
+      backdrop-filter:blur(8px);
+      transition:all .3s ease;
+    }
+    .step:hover { background:rgba(255,255,255,.18); transform:translateY(-3px); }
+    .step-num {
+      font-family:'Amiri', serif;
+      font-size:2.2rem; font-weight:700;
+      color:var(--gold-light); line-height:1;
+      margin-bottom:.6rem;
+    }
+    .step-label { font-weight:600; font-size:.9rem; margin-bottom:.3rem; }
+    .step-desc  { font-size:.8rem; opacity:.8; line-height:1.55; }
+
+    /* ── FOOTER ── */
+    footer {
+      position:relative; z-index:1;
+      padding:2.5rem 2rem;
+      border-top:1px solid var(--border);
+      text-align:center;
+    }
+    .footer-arabic {
+      font-family:'Amiri', serif;
+      font-size:1.3rem; color:var(--gold); margin-bottom:.5rem;
+    }
+    .footer-text { font-size:.82rem; color:var(--muted); }
+
+    /* ── MOBILE ── */
+    @media(max-width:768px) {
+      nav { padding:1rem; }
+      .hero { padding:3.5rem 1.25rem 3rem; }
+      .hero-cta-secondary { margin-left:0; margin-top:.75rem; }
+      .hero-cta, .hero-cta-secondary { width:100%; justify-content:center; }
+      .hero-cta-wrap { display:flex; flex-direction:column; align-items:stretch; gap:.5rem; }
+      iframe#dashboardEmbed { height:600px; }
+      .stat-item { min-width:130px; padding:1.25rem 1rem; }
+    }
+
+    /* ── SCROLL ANIMATION ── */
+    .reveal {
+      opacity:0; transform:translateY(24px);
+      transition:opacity .6s ease, transform .6s ease;
+    }
+    .reveal.visible { opacity:1; transform:translateY(0); }
+  </style>
+</head>
+<body>
+
+<!-- ── NAVBAR ── -->
+<nav>
+  <a class="nav-brand" href="#">
+    <div class="nav-icon"><i class="fas fa-mosque"></i></div>
+    <div>
+      <div class="nav-name">Musholla An-Nur</div>
+      <div class="nav-sub">Sistem Informasi Donasi</div>
+    </div>
+  </a>
+  <a class="nav-open-btn" href="https://script.google.com/macros/s/AKfycbwk4LW1ZUugXU2WHdRoxCccZcASnoKzkexAaatcrzPMvvYRMhpfnrv5Y3XEP7bFzZCJjA/exec" target="_blank">
+    <i class="fas fa-external-link-alt"></i> Buka Dashboard
+  </a>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero reveal">
+  <div class="hero-eyebrow">
+    <i class="fas fa-star-and-crescent"></i>
+    Sistem Keuangan Musholla Digital
+  </div>
+  <div class="hero-arabic">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم</div>
+  <h1 class="hero-title">Dashboard Donasi<br><span>Musholla An-Nur</span></h1>
+  <p class="hero-desc">
+    Kelola keuangan musholla secara transparan dan amanah. Pantau pemasukan,
+    pengeluaran, dan saldo secara real-time langsung dari browser Anda.
+  </p>
+  <div class="hero-cta-wrap">
+    <a class="hero-cta" href="#dashboard" onclick="scrollToEmbed(event)">
+      <i class="fas fa-tachometer-alt"></i> Lihat Dashboard
+    </a>
+    <a class="hero-cta-secondary" href="https://script.google.com/macros/s/AKfycbwk4LW1ZUugXU2WHdRoxCccZcASnoKzkexAaatcrzPMvvYRMhpfnrv5Y3XEP7bFzZCJjA/exec" target="_blank">
+      <i class="fas fa-external-link-alt"></i> Buka Fullscreen
+    </a>
+  </div>
+
+  <div style="margin-top:3rem">
+    <div class="ornament">
+      <div class="ornament-line"></div>
+      <div class="ornament-diamond"></div>
+      <div class="ornament-diamond" style="width:5px;height:5px;opacity:.5"></div>
+      <div class="ornament-diamond"></div>
+      <div class="ornament-line r"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── STATS STRIP ── -->
+<div class="stats-strip reveal">
+  <div class="stat-item">
+    <div class="stat-num"><i class="fas fa-shield-alt" style="font-size:1.4rem;color:var(--teal)"></i></div>
+    <div class="stat-lbl">Login Aman</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num"><i class="fas fa-chart-line" style="font-size:1.4rem;color:var(--gold)"></i></div>
+    <div class="stat-lbl">Grafik Real-time</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num"><i class="fas fa-file-export" style="font-size:1.4rem;color:var(--teal)"></i></div>
+    <div class="stat-lbl">Export PDF & Excel</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num"><i class="fas fa-users-cog" style="font-size:1.4rem;color:var(--gold)"></i></div>
+    <div class="stat-lbl">Multi User & Role</div>
+  </div>
+</div>
+
+<!-- ── DIVIDER ── -->
+<div class="section-divider reveal">
+  <hr><span class="section-divider-label">Dashboard Live</span><hr>
+</div>
+
+<!-- ── EMBED ── -->
+<section id="dashboard" class="embed-section reveal">
+  <div class="embed-header">
+    <div class="embed-title">🕌 Dashboard Interaktif</div>
+    <div class="embed-sub">Login dan kelola data donasi langsung di bawah ini</div>
+  </div>
+
+  <div class="embed-frame-wrap">
+    <!-- Browser chrome -->
+    <div class="browser-bar">
+      <div class="browser-dots">
+        <div class="browser-dot"></div>
+        <div class="browser-dot"></div>
+        <div class="browser-dot"></div>
+      </div>
+      <div class="browser-url">
+        <i class="fas fa-lock"></i>
+        <span id="urlDisplay">script.google.com/macros/s/AKfycbwk...exec</span>
+      </div>
+    </div>
+
+    <!-- Loading overlay -->
+    <div class="embed-loading" id="embedLoading">
+      <div class="embed-spinner"></div>
+      <p>Memuat dashboard...</p>
+    </div>
+
+    <!-- Iframe -->
+    <iframe
+      id="dashboardEmbed"
+      src="https://script.google.com/macros/s/AKfycbwk4LW1ZUugXU2WHdRoxCccZcASnoKzkexAaatcrzPMvvYRMhpfnrv5Y3XEP7bFzZCJjA/exec"
+      title="Dashboard Donasi Musholla An-Nur"
+      allowfullscreen
+      loading="lazy"
+      onload="iframeLoaded()"
+    ></iframe>
+  </div>
+
+  <div style="text-align:center;margin-top:1.25rem">
+    <a href="https://script.google.com/macros/s/AKfycbwk4LW1ZUugXU2WHdRoxCccZcASnoKzkexAaatcrzPMvvYRMhpfnrv5Y3XEP7bFzZCJjA/exec" target="_blank"
+       style="font-size:.82rem;color:var(--muted);text-decoration:none;display:inline-flex;align-items:center;gap:.4rem">
+      <i class="fas fa-external-link-alt"></i>
+      Buka di tab baru untuk pengalaman terbaik
+    </a>
+  </div>
+</section>
+
+<!-- ── DIVIDER ── -->
+<div class="section-divider reveal">
+  <hr><span class="section-divider-label">Fitur Unggulan</span><hr>
+</div>
+
+<!-- ── FEATURES ── -->
+<section class="features reveal">
+  <div class="features-grid">
+
+    <div class="feature-card">
+      <div class="feature-icon teal"><i class="fas fa-shield-alt"></i></div>
+      <div class="feature-title">Login Aman dengan Role</div>
+      <div class="feature-desc">Sistem autentikasi berbasis Google Sheets. Admin punya akses penuh, Viewer hanya bisa memantau data.</div>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon gold"><i class="fas fa-chart-bar"></i></div>
+      <div class="feature-title">Grafik & Statistik Real-time</div>
+      <div class="feature-desc">Visualisasi donasi bulanan dengan bar chart dan doughnut chart. Data langsung dari Google Sheets.</div>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon ink"><i class="fas fa-table"></i></div>
+      <div class="feature-title">Tabel Data Interaktif</div>
+      <div class="feature-desc">DataTables dengan fitur pencarian, sorting, dan pagination. Mudah dikelola meski data ribuan baris.</div>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon teal"><i class="fas fa-file-pdf"></i></div>
+      <div class="feature-title">Export PDF & Excel</div>
+      <div class="feature-desc">Unduh laporan keuangan lengkap dalam format PDF atau Excel kapan saja dengan satu klik.</div>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon gold"><i class="fas fa-plus-circle"></i></div>
+      <div class="feature-title">CRUD Mudah</div>
+      <div class="feature-desc">Tambah, edit, dan hapus data transaksi langsung dari dashboard. Data tersimpan otomatis ke Google Sheets.</div>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon ink"><i class="fas fa-mobile-alt"></i></div>
+      <div class="feature-title">Responsive Mobile</div>
+      <div class="feature-desc">Tampil sempurna di smartphone, tablet, maupun desktop. Cocok diakses panitia di mana saja.</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── HOW TO ── -->
+<section class="howto reveal">
+  <div class="ornament" style="margin-bottom:1.5rem">
+    <div class="ornament-line" style="background:linear-gradient(90deg,transparent,rgba(255,255,255,.3))"></div>
+    <div class="ornament-diamond" style="background:#fff"></div>
+    <div class="ornament-line r" style="background:linear-gradient(90deg,rgba(255,255,255,.3),transparent)"></div>
+  </div>
+  <div class="howto-title">Cara Penggunaan</div>
+  <div class="howto-sub">Mulai kelola keuangan musholla dalam 4 langkah mudah</div>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">01</div>
+      <div class="step-label">Buka Dashboard</div>
+      <div class="step-desc">Akses via link di atas atau langsung melalui halaman ini</div>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <div class="step-label">Login</div>
+      <div class="step-desc">Masukkan username & password sesuai data di sheet User</div>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <div class="step-label">Kelola Data</div>
+      <div class="step-desc">Tambah transaksi masuk/keluar, edit, atau hapus data</div>
+    </div>
+    <div class="step">
+      <div class="step-num">04</div>
+      <div class="step-label">Unduh Laporan</div>
+      <div class="step-desc">Export ke PDF atau Excel untuk laporan bulanan</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer class="reveal">
+  <div class="footer-arabic">جَزَاكُمُ اللَّهُ خَيْرًا</div>
+  <div class="footer-text">
+    Musholla An-Nur &nbsp;·&nbsp; Sistem Informasi Donasi Digital<br>
+    <span style="opacity:.6;font-size:.75rem">Dibangun dengan Google Apps Script &amp; Google Sheets</span>
+  </div>
+</footer>
+
+<script>
+  // ── IFRAME LOADED ──
+  function iframeLoaded() {
+    var loading = document.getElementById('embedLoading');
+    loading.classList.add('hidden');
+    setTimeout(function(){ loading.style.display='none'; }, 600);
+  }
+
+  // ── SCROLL TO EMBED ──
+  function scrollToEmbed(e) {
+    e.preventDefault();
+    document.getElementById('dashboard').scrollIntoView({ behavior:'smooth', block:'start' });
+  }
+
+  // ── REVEAL ON SCROLL ──
+  var reveals = document.querySelectorAll('.reveal');
+  var observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  reveals.forEach(function(el) { observer.observe(el); });
+
+  // ── AUTO-HIDE LOADING IF IFRAME BLOCKED ──
+  setTimeout(function() {
+    var loading = document.getElementById('embedLoading');
+    if (loading && !loading.classList.contains('hidden')) {
+      loading.classList.add('hidden');
+      setTimeout(function(){ loading.style.display='none'; }, 600);
+    }
+  }, 8000);
+</script>
+</body>
+</html>
