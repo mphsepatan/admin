@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DKM An-Nur — Offline</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Segoe UI',sans-serif;background:linear-gradient(160deg,#0a6640,#117a50);
+      min-height:100vh;display:flex;align-items:center;justify-content:center;padding:1.5rem;color:#fff}
+    .box{text-align:center;max-width:340px}
+    .ico{width:80px;height:80px;border-radius:50%;background:rgba(255,255,255,.15);
+      border:2px solid rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center;
+      font-size:2.2rem;margin:0 auto 1.5rem}
+    h1{font-size:1.5rem;font-weight:800;margin-bottom:.5rem}
+    p{font-size:.9rem;opacity:.82;line-height:1.6;margin-bottom:1.5rem}
+    .btn{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 1.75rem;
+      border-radius:50px;background:rgba(255,255,255,.2);border:1.5px solid rgba(255,255,255,.35);
+      color:#fff;font-size:.95rem;font-weight:700;cursor:pointer;text-decoration:none;
+      transition:background .2s;font-family:inherit}
+    .btn:hover{background:rgba(255,255,255,.3)}
+    .note{font-size:.75rem;opacity:.6;margin-top:1.2rem}
+  </style>
+</head>
+<body>
+  <div class="box">
+    <div class="ico">🕌</div>
+    <h1>Sedang Offline</h1>
+    <p>Koneksi internet tidak tersedia.<br>
+    Beberapa fitur memerlukan koneksi untuk memuat data terbaru dari server.</p>
+    <button class="btn" onclick="window.location.reload()">
+      🔄 Coba Lagi
+    </button>
+    <p class="note">Data yang sudah dimuat sebelumnya mungkin masih tersedia</p>
+  </div>
+</body>
+</html>

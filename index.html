@@ -2,23 +2,463 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dashboard Donasi Musholla An-Nur</title>
-  <meta property="og:title" content="Dashboard Donasi Musholla An-Nur">
-  <meta property="og:description" content="Sistem Informasi Donasi & Keuangan Musholla An-Nur">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>DKM An-Nur – Sistem Informasi Musholla</title>
+
+  <!-- ══ PWA Meta ══ -->
+  <link rel="manifest" href="./manifest.json">
+  <meta name="theme-color" content="#0a6640">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="DKM An-Nur">
+  <meta name="application-name" content="DKM An-Nur">
+  <meta name="msapplication-TileColor" content="#0a6640">
+  <meta name="msapplication-TileImage" content="./icons/icon-144x144.png">
+
+  <!-- ══ Apple Touch Icons ══ -->
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <link rel="apple-touch-icon" sizes="72x72"   href="./icons/icon-72x72.png">
+  <link rel="apple-touch-icon" sizes="96x96"   href="./icons/icon-96x96.png">
+  <link rel="apple-touch-icon" sizes="128x128" href="./icons/icon-128x128.png">
+  <link rel="apple-touch-icon" sizes="144x144" href="./icons/icon-144x144.png">
+  <link rel="apple-touch-icon" sizes="152x152" href="./icons/icon-152x152.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/icon-180x180.png">
+
+  <!-- ══ Apple Splash Screens (portrait) ══ -->
+  <!-- iPhone SE / 5 -->
+  <link rel="apple-touch-startup-image" media="(device-width:320px) and (device-height:568px) and (-webkit-device-pixel-ratio:2)"  href="./icons/icon-512x512.png">
+  <!-- iPhone 8 / X / 11 / 12 / 13 / 14 -->
+  <link rel="apple-touch-startup-image" media="(device-width:375px) and (-webkit-device-pixel-ratio:3)" href="./icons/icon-512x512.png">
+  <link rel="apple-touch-startup-image" media="(device-width:390px) and (-webkit-device-pixel-ratio:3)" href="./icons/icon-512x512.png">
+  <link rel="apple-touch-startup-image" media="(device-width:393px) and (-webkit-device-pixel-ratio:3)" href="./icons/icon-512x512.png">
+  <!-- iPhone Plus / Max -->
+  <link rel="apple-touch-startup-image" media="(device-width:414px) and (-webkit-device-pixel-ratio:3)" href="./icons/icon-512x512.png">
+  <link rel="apple-touch-startup-image" media="(device-width:430px) and (-webkit-device-pixel-ratio:3)" href="./icons/icon-512x512.png">
+
+  <!-- ══ Favicon ══ -->
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192x192.png">
+  <link rel="icon" type="image/png" sizes="32x32"   href="./icons/icon-96x96.png">
+  <link rel="shortcut icon" href="./icons/icon-96x96.png">
+
+  <!-- ══ SEO & OG ══ -->
+  <meta name="description" content="Sistem Informasi Donasi, Keuangan, Al-Qur'an & Jadwal Sholat Musholla An-Nur">
+  <meta property="og:title"       content="DKM An-Nur – Sistem Informasi Musholla">
+  <meta property="og:description" content="Sistem Informasi Donasi, Keuangan, Al-Qur'an & Jadwal Sholat Musholla An-Nur">
+  <meta property="og:image"       content="./icons/icon-512x512.png">
+  <meta property="og:type"        content="website">
+  <meta name="twitter:card"       content="summary">
+
   <style>
-    * { margin:0; padding:0; box-sizing:border-box; }
-    html, body { width:100%; height:100%; overflow:hidden; background:#0d1b2a; }
-    iframe { width:100%; height:100%; border:none; display:block; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%; height: 100%;
+      overflow: hidden;
+      background: #0a6640;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    /* ── SPLASH SCREEN ── */
+    #splash {
+      position: fixed; inset: 0; z-index: 9999;
+      background: linear-gradient(160deg, #07472d 0%, #0a6640 45%, #117a50 100%);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 0;
+      transition: opacity .5s ease, visibility .5s ease;
+    }
+    #splash.hide { opacity: 0; visibility: hidden; pointer-events: none; }
+
+    .splash-icon {
+      width: 96px; height: 96px; border-radius: 24px;
+      background: rgba(255,255,255,.15);
+      border: 2px solid rgba(255,255,255,.3);
+      backdrop-filter: blur(10px);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1.25rem;
+      animation: splashPop .6s cubic-bezier(.34,1.56,.64,1) .1s both;
+      overflow: hidden;
+    }
+    .splash-icon img { width: 72px; height: 72px; object-fit: contain; }
+    @keyframes splashPop {
+      from { opacity: 0; transform: scale(.6); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+    .splash-name {
+      color: #fff; font-size: 1.5rem; font-weight: 800;
+      letter-spacing: -.3px;
+      animation: splashFade .5s ease .3s both;
+    }
+    .splash-sub {
+      color: rgba(255,255,255,.7); font-size: .85rem; margin-top: .3rem;
+      animation: splashFade .5s ease .45s both;
+    }
+    @keyframes splashFade {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .splash-loader {
+      margin-top: 2.5rem;
+      width: 36px; height: 36px; border-radius: 50%;
+      border: 3px solid rgba(255,255,255,.2);
+      border-top-color: rgba(255,255,255,.85);
+      animation: spin .8s linear infinite, splashFade .4s ease .6s both;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ── IFRAME ── */
+    #frame {
+      width: 100%; height: 100%;
+      border: none; display: block;
+      /* Safe area for notched phones */
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    /* ── INSTALL BANNER (Android) ── */
+    #installBanner {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 8000;
+      background: #fff; border-radius: 20px 20px 0 0;
+      box-shadow: 0 -4px 32px rgba(0,0,0,.18);
+      padding: 1.2rem 1.25rem 1.5rem;
+      display: none;
+      animation: slideUp .35s cubic-bezier(.34,1.2,.64,1);
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      max-width: 480px; margin: 0 auto;
+    }
+    #installBanner.show { display: block; }
+    @keyframes slideUp {
+      from { transform: translateY(100%); opacity: 0; }
+      to   { transform: translateY(0);    opacity: 1; }
+    }
+    .ib-handle {
+      width: 36px; height: 4px; border-radius: 2px;
+      background: #e2e8f0; margin: 0 auto .95rem;
+    }
+    .ib-row {
+      display: flex; align-items: center; gap: .85rem; margin-bottom: 1rem;
+    }
+    .ib-logo {
+      width: 52px; height: 52px; border-radius: 14px;
+      background: #0a6640; overflow: hidden; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .ib-logo img { width: 40px; height: 40px; object-fit: contain; }
+    .ib-info h3 { font-size: .98rem; font-weight: 700; color: #0d1c2e; }
+    .ib-info p  { font-size: .78rem; color: #6b7a8d; margin-top: .18rem; line-height: 1.4; }
+    .ib-btns { display: flex; gap: .6rem; }
+    .ib-btn {
+      flex: 1; padding: .78rem; border-radius: 12px; font-size: .88rem;
+      font-weight: 700; cursor: pointer; border: none; font-family: inherit;
+      transition: all .18s;
+    }
+    .ib-btn.install {
+      background: linear-gradient(135deg, #16a368, #0a6640); color: #fff;
+      box-shadow: 0 4px 14px rgba(10,102,64,.3);
+    }
+    .ib-btn.install:hover { box-shadow: 0 6px 20px rgba(10,102,64,.4); }
+    .ib-btn.later { background: #f0f4f9; color: #6b7a8d; }
+
+    /* ── iOS INSTALL GUIDE ── */
+    #iosGuide {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 8000;
+      background: #fff; border-radius: 20px 20px 0 0;
+      box-shadow: 0 -4px 32px rgba(0,0,0,.18);
+      padding: 1.2rem 1.25rem 2rem;
+      display: none;
+      animation: slideUp .35s cubic-bezier(.34,1.2,.64,1);
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      max-width: 480px; margin: 0 auto;
+    }
+    #iosGuide.show { display: block; }
+    #iosGuide h3 { font-size: 1rem; font-weight: 700; color: #0d1c2e; margin-bottom: .85rem; }
+    .ios-steps { list-style: none; display: flex; flex-direction: column; gap: .7rem; }
+    .ios-steps li {
+      display: flex; align-items: center; gap: .75rem;
+      font-size: .86rem; color: #374151; line-height: 1.5;
+    }
+    .ios-step-num {
+      width: 28px; height: 28px; border-radius: 50%;
+      background: #0a6640; color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-size: .78rem; font-weight: 800; flex-shrink: 0;
+    }
+    .ios-close {
+      width: 100%; margin-top: 1.25rem; padding: .78rem;
+      border-radius: 12px; background: #f0f4f9; color: #6b7a8d;
+      font-size: .88rem; font-weight: 700; border: none; cursor: pointer;
+      font-family: inherit;
+    }
+    .ib-close {
+      position: absolute; top: 1rem; right: 1rem; background: none; border: none;
+      cursor: pointer; color: #a0aec0; font-size: 1.1rem; padding: 4px;
+    }
+
+    /* ── UPDATE TOAST ── */
+    #updateToast {
+      position: fixed; top: env(safe-area-inset-top, 0); left: 0; right: 0;
+      background: #1d5bb5; color: #fff;
+      padding: .75rem 1rem; display: none; z-index: 9000;
+      align-items: center; gap: .6rem; font-size: .84rem; font-weight: 500;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+    }
+    #updateToast.show { display: flex; }
+    #updateToast button {
+      margin-left: auto; padding: .35rem .8rem; border-radius: 6px;
+      background: rgba(255,255,255,.2); border: 1px solid rgba(255,255,255,.3);
+      color: #fff; font-size: .82rem; font-weight: 700; cursor: pointer;
+      font-family: inherit; white-space: nowrap;
+    }
+
+    /* ── STATUS BAR FIX iOS ── */
+    @supports(padding-top: env(safe-area-inset-top)) {
+      #installBanner { padding-bottom: calc(1.5rem + env(safe-area-inset-bottom)); }
+      #iosGuide      { padding-bottom: calc(2rem   + env(safe-area-inset-bottom)); }
+    }
   </style>
 </head>
 <body>
+
+  <!-- SPLASH -->
+  <div id="splash">
+    <div class="splash-icon">
+      <img src="./icons/icon-192x192.png" alt="DKM An-Nur" onerror="this.style.display='none';this.parentNode.innerHTML='🕌'">
+    </div>
+    <div class="splash-name">DKM An-Nur</div>
+    <div class="splash-sub">Sistem Informasi Musholla</div>
+    <div class="splash-loader"></div>
+  </div>
+
+  <!-- APP FRAME -->
+  <iframe
+    id="frame"
+    src="https://script.google.com/macros/s/AKfycbwk4LW1ZUugXU2WHdRoxCccZcASnoKzkexAaatcrzPMvvYRMhpfnrv5Y3XEP7bFzZCJjA/exec"
+    allowfullscreen
+    allow="autoplay"
+    title="Dashboard DKM An-Nur"
+    loading="eager"
+  ></iframe>
+
+  <!-- ANDROID INSTALL BANNER -->
+  <div id="installBanner">
+    <div class="ib-handle"></div>
+    <button class="ib-close" onclick="dismissBanner()" aria-label="Tutup">✕</button>
+    <div class="ib-row">
+      <div class="ib-logo">
+        <img src="./icons/icon-192x192.png" alt="Icon">
+      </div>
+      <div class="ib-info">
+        <h3>Install DKM An-Nur</h3>
+        <p>Pasang di layar utama untuk akses cepat<br>tanpa buka browser</p>
+      </div>
+    </div>
+    <div class="ib-btns">
+      <button class="ib-btn install" onclick="doInstall()">
+        ⬇️ Install Sekarang
+      </button>
+      <button class="ib-btn later" onclick="dismissBanner()">
+        Nanti
+      </button>
+    </div>
+  </div>
+
+  <!-- iOS INSTALL GUIDE -->
+  <div id="iosGuide">
+    <div class="ib-handle"></div>
+    <h3>📲 Cara Install di iPhone/iPad</h3>
+    <ul class="ios-steps">
+      <li>
+        <div class="ios-step-num">1</div>
+        <span>Tap tombol <strong>Share</strong> (kotak dengan panah ke atas) di toolbar Safari</span>
+      </li>
+      <li>
+        <div class="ios-step-num">2</div>
+        <span>Scroll ke bawah, pilih <strong>"Add to Home Screen"</strong> (Tambahkan ke Layar Utama)</span>
+      </li>
+      <li>
+        <div class="ios-step-num">3</div>
+        <span>Ketuk <strong>"Add"</strong> (Tambahkan) di pojok kanan atas</span>
+      </li>
+      <li>
+        <div class="ios-step-num">4</div>
+        <span>Ikon <strong>DKM An-Nur</strong> akan muncul di layar utama Anda ✅</span>
+      </li>
+    </ul>
+    <button class="ios-close" onclick="closeIosGuide()">Mengerti</button>
+  </div>
+
+  <!-- UPDATE TOAST -->
+  <div id="updateToast">
+    <span>🔄 Versi terbaru tersedia</span>
+    <button onclick="doUpdate()">Update</button>
+  </div>
+
   <script>
-    const iframe = document.createElement('iframe');
-    iframe.src = 'https://script.google.com/macros/s/AKfycbwk4LW1ZUugXU2WHdRoxCccZcASnoKzkexAaatcrzPMvvYRMhpfnrv5Y3XEP7bFzZCJjA/exec';
-    iframe.setAttribute('allowfullscreen', '');
-    iframe.setAttribute('allow', 'autoplay');
-    document.body.appendChild(iframe);
+  /* ═══════════════════════════════════════════════
+     SERVICE WORKER REGISTRATION
+  ═══════════════════════════════════════════════ */
+  let swReg = null;
+  let newWorker = null;
+  let deferredPrompt = null;
+
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js', { scope: './' })
+        .then(reg => {
+          swReg = reg;
+          console.log('[PWA] SW registered, scope:', reg.scope);
+
+          /* Cek update */
+          reg.addEventListener('updatefound', () => {
+            newWorker = reg.installing;
+            newWorker.addEventListener('statechange', () => {
+              if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+                /* Update tersedia */
+                document.getElementById('updateToast').classList.add('show');
+              }
+            });
+          });
+
+          /* Deteksi SW yang sudah diinstall sebelumnya reload halaman */
+          let refreshing = false;
+          navigator.serviceWorker.addEventListener('controllerchange', () => {
+            if (!refreshing) { refreshing = true; window.location.reload(); }
+          });
+        })
+        .catch(err => console.warn('[PWA] SW registration failed:', err));
+    });
+  }
+
+  function doUpdate() {
+    if (newWorker) {
+      newWorker.postMessage({ type: 'SKIP_WAITING' });
+    }
+    document.getElementById('updateToast').classList.remove('show');
+  }
+
+  /* ═══════════════════════════════════════════════
+     SPLASH SCREEN
+  ═══════════════════════════════════════════════ */
+  const frame = document.getElementById('frame');
+  const splash = document.getElementById('splash');
+  let splashHidden = false;
+
+  function hideSplash() {
+    if (splashHidden) return;
+    splashHidden = true;
+    splash.classList.add('hide');
+  }
+
+  /* Sembunyikan splash saat frame selesai load */
+  frame.addEventListener('load', () => {
+    setTimeout(hideSplash, 600);
+  });
+
+  /* Fallback — paksa sembunyi setelah 5 detik */
+  setTimeout(hideSplash, 5000);
+
+  /* ═══════════════════════════════════════════════
+     INSTALL PROMPT
+  ═══════════════════════════════════════════════ */
+  const DISMISS_KEY   = 'pwa-banner-dismissed';
+  const INSTALLED_KEY = 'pwa-installed';
+  const isIOS         = /iPhone|iPad|iPod/.test(navigator.userAgent) && !window.MSStream;
+  const isStandalone  = window.matchMedia('(display-mode: standalone)').matches
+                     || window.navigator.standalone === true;
+
+  /* Jangan tampilkan jika sudah installed */
+  if (isStandalone) {
+    localStorage.setItem(INSTALLED_KEY, '1');
+  }
+
+  /* Android / Chrome — capture beforeinstallprompt */
+  window.addEventListener('beforeinstallprompt', e => {
+    e.preventDefault();
+    deferredPrompt = e;
+
+    /* Tampilkan banner hanya jika belum dismiss dalam 7 hari */
+    const lastDismiss = parseInt(localStorage.getItem(DISMISS_KEY) || '0');
+    const sevenDays   = 7 * 24 * 60 * 60 * 1000;
+    const alreadyInstalled = localStorage.getItem(INSTALLED_KEY);
+
+    if (!alreadyInstalled && (Date.now() - lastDismiss > sevenDays)) {
+      setTimeout(() => {
+        document.getElementById('installBanner').classList.add('show');
+      }, 3500);
+    }
+  });
+
+  /* iOS Safari — tampilkan panduan manual */
+  if (isIOS && !isStandalone) {
+    const lastDismiss    = parseInt(localStorage.getItem(DISMISS_KEY+'-ios') || '0');
+    const sevenDays      = 7 * 24 * 60 * 60 * 1000;
+    if (Date.now() - lastDismiss > sevenDays) {
+      setTimeout(() => {
+        document.getElementById('iosGuide').classList.add('show');
+      }, 4000);
+    }
+  }
+
+  /* Saat sudah terinstall */
+  window.addEventListener('appinstalled', () => {
+    localStorage.setItem(INSTALLED_KEY, '1');
+    deferredPrompt = null;
+    dismissBanner();
+    console.log('[PWA] App installed successfully!');
+  });
+
+  async function doInstall() {
+    if (!deferredPrompt) return;
+    deferredPrompt.prompt();
+    const { outcome } = await deferredPrompt.userChoice;
+    console.log('[PWA] Install outcome:', outcome);
+    deferredPrompt = null;
+    dismissBanner();
+  }
+
+  function dismissBanner() {
+    document.getElementById('installBanner').classList.remove('show');
+    localStorage.setItem(DISMISS_KEY, Date.now().toString());
+  }
+
+  function closeIosGuide() {
+    document.getElementById('iosGuide').classList.remove('show');
+    localStorage.setItem(DISMISS_KEY+'-ios', Date.now().toString());
+  }
+
+  /* ═══════════════════════════════════════════════
+     UX IMPROVEMENTS
+  ═══════════════════════════════════════════════ */
+
+  /* Cegah double-tap zoom di iOS */
+  let lastTap = 0;
+  document.addEventListener('touchend', e => {
+    const now = Date.now();
+    if (now - lastTap < 300) e.preventDefault();
+    lastTap = now;
+  }, { passive: false });
+
+  /* Handle back button Android (history API) */
+  window.addEventListener('popstate', () => {
+    try {
+      /* Kirim pesan ke iframe untuk navigasi back */
+      frame.contentWindow.postMessage({ type: 'BACK_PRESSED' }, '*');
+    } catch(e) {}
+  });
+
+  /* Handle hash routing dari manifest shortcuts */
+  const hash = window.location.hash;
+  if (hash === '#sholat' || hash === '#quran') {
+    frame.addEventListener('load', () => {
+      setTimeout(() => {
+        try {
+          frame.contentWindow.postMessage({ type: 'NAVIGATE', page: hash.replace('#','') }, '*');
+        } catch(e) {}
+      }, 2000);
+    }, { once: true });
+  }
   </script>
 </body>
 </html>
